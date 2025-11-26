@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Research Paper Web App",
+    "author": "Shashwat Sharma",
+    "languages": ["JavaScript", "React", "Firebase"],
+    "description": "A web app for searching and uploading research papers, with pagination and basic authentication."
+  },
+  {
+    "id": 2,
+    "name": "Data Structures Assignments",
+    "author": "Shashwat Sharma",
+    "languages": ["Java"],
+    "description": "Implementations of linked lists, stacks, queues, and algorithms as part of coursework."
+  },
+  {
+    "id": 3,
+    "name": "Risk Analysis & Visualization Project",
+    "author": "Shashwat Sharma",
+    "languages": ["Python", "Pandas", "Matplotlib"],
+    "description": "Analyzed risk data and presented visualizations for management decision-making."
+  }
+]

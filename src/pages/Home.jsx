@@ -1,10 +1,42 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 function Home() {
+  const [weather, setWeather] = useState(null);
+  const [weatherStatus, setWeatherStatus] = useState("idle"); // "idle" | "loading" | "success" | "error"
+  const [weatherError, setWeatherError] = useState(null);
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        setWeatherStatus("loading");
+        setWeatherError(null);
+
+        const res = await fetch(
+          "http://localhost:3000/api/weather?city=Halifax"
+        );
+
+        if (!res.ok) {
+          throw new Error(`Weather API error: ${res.status}`);
+        }
+
+        const data = await res.json();
+        setWeather(data);
+        setWeatherStatus("success");
+      } catch (err) {
+        console.error(err);
+        setWeatherError(err.message || "Could not load weather");
+        setWeatherStatus("error");
+      }
+    };
+
+    fetchWeather();
+  }, []);
+
   return (
     <section aria-labelledby="home-heading">
       <div className="hero-row">
+        {/* Left side: intro + buttons */}
         <div>
           <span className="hero-highlight mb-3 d-inline-flex">
             <span>👋</span> <span>Computer Science @ Dal</span>
@@ -35,8 +67,9 @@ function Home() {
           </div>
         </div>
 
+        {/* Right side: highlights + live weather card */}
         <div>
-          <div className="card">
+          <div className="card mb-3">
             <div className="card-body">
               <h2 className="h5 fw-semibold mb-3">Quick Highlights</h2>
               <ul className="mb-0">
@@ -45,6 +78,46 @@ function Home() {
                 <li>Comfortable with Git, GitLab, GitHub, and deployments</li>
                 <li>Interested in web, data, and security-focused systems</li>
               </ul>
+            </div>
+          </div>
+
+          {/* Weather widget */}
+          <div className="card" aria-live="polite">
+            <div className="card-body">
+              <h2 className="h6 fw-semibold mb-2">Halifax Weather</h2>
+
+              {weatherStatus === "idle" && (
+                <p className="mb-0">Weather not loaded yet.</p>
+              )}
+
+              {weatherStatus === "loading" && (
+                <p className="mb-0">Loading current weather...</p>
+              )}
+
+              {weatherStatus === "error" && (
+                <p className="mb-0 text-danger">
+                  {weatherError || "Could not load weather data."}
+                </p>
+              )}
+
+              {weatherStatus === "success" && weather && (
+                <div>
+                  <p className="mb-1">
+                    <strong>City:</strong>{" "}
+                    {weather.city || "Halifax"}
+                  </p>
+                  <p className="mb-1">
+                    <strong>Temperature:</strong>{" "}
+                    {weather.temperature != null
+                      ? `${weather.temperature}°C`
+                      : "N/A"}
+                  </p>
+                  <p className="mb-0">
+                    <strong>Conditions:</strong>{" "}
+                    {weather.condition || weather.description || "N/A"}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

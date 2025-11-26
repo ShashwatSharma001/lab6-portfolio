@@ -1,19 +1,17 @@
+// src/components/Header.jsx
 import React from "react";
 import { NavLink } from "react-router-dom";
 
-function Header() {
+function Header({ theme, onToggleTheme }) {
   return (
     <header>
-      <a href="#main-content" className="visually-hidden-focusable">
-        Skip to main content
-      </a>
       <nav
-        className="navbar navbar-expand-lg navbar-dark bg-dark"
-        aria-label="Main navigation"
+        className={`navbar navbar-expand-lg ${
+          theme === "dark" ? "navbar-dark bg-dark" : "navbar-light bg-light"
+        }`}
       >
-        
         <div className="container">
-          <NavLink className="navbar-brand fw-bold" to="/">
+          <NavLink to="/" className="navbar-brand fw-bold">
             Shashwat Sharma
           </NavLink>
 
@@ -30,9 +28,9 @@ function Header() {
           </button>
 
           <div className="collapse navbar-collapse" id="mainNavbar">
-            <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
+            <ul className="navbar-nav me-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <NavLink to="/" end className="nav-link">
+                <NavLink end to="/" className="nav-link">
                   Home
                 </NavLink>
               </li>
@@ -47,6 +45,15 @@ function Header() {
                 </NavLink>
               </li>
             </ul>
+
+            {/* Theme toggle button */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="btn btn-outline-secondary btn-sm"
+            >
+              {theme === "light" ? "🌙 Dark mode" : "☀️ Light mode"}
+            </button>
           </div>
         </div>
       </nav>
